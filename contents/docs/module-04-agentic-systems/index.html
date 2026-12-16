@@ -165,10 +165,16 @@
             <li><a href="#lesson-2-exercises">Checkpoint</a></li>
           </ul>
         </li>
+        <li>
+          <a href="#lesson-3">Orchestrator–Worker Systems</a>
+          <ul>
+            <li><a href="#lesson-3-example">Notebook example</a></li>
+            <li><a href="#lesson-3-exercises">Checkpoint</a></li>
+          </ul>
+        </li>
       </ol>
       <h2>Planned lessons</h2>
-      <ol start="3">
-        <li><a href="#lesson-3">Orchestrator–Worker Systems</a></li>
+      <ol start="4">
         <li><a href="#lesson-4">Agent Handoffs and Shared State</a></li>
         <li><a href="#lesson-5">Evaluation and Refinement Loops</a></li>
         <li><a href="#lesson-6">Reliability, Permissions and Observability</a></li>
@@ -310,16 +316,67 @@
         </section>
 
         <p id="lesson-2-exercises"><strong>Checkpoint.</strong> Which stages need to wait for earlier results, and what can the workflow report when only one required check succeeds?</p>
+        <a href="#lesson-3">Next · Orchestrator–Worker Systems →</a>
+      </article>
+
+      <article class="lesson" id="lesson-3" aria-labelledby="lesson-3-title">
+        <header>
+          <h2 id="lesson-3-title">Lesson 3 — Orchestrator–Worker Systems</h2>
+          <p>Choose which pieces of work to delegate after seeing the request and its evidence.</p>
+        </header>
+
+        <h3 id="orchestration-patterns">What changes at runtime?</h3>
+        <table class="table lesson-table architecture-table" aria-labelledby="orchestration-patterns">
+          <thead><tr><th scope="col">Pattern</th><th scope="col">What varies at runtime?</th><th scope="col">How it handles a 502</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Fixed fan-out</th><td>The inputs to a known set of checks.</td><td>Always check service endpoints and pod labels.</td></tr>
+            <tr><th scope="row">Routing</th><td>Which predefined checklist runs.</td><td>Select the gateway checklist based on the status code.</td></tr>
+            <tr><th scope="row">Orchestrator–worker</th><td>The tasks, their inputs, and how many are needed.</td><td>Check endpoints and add pod or dependency checks based on the observed signals.</td></tr>
+          </tbody>
+        </table>
+        <p>Use runtime decomposition when the work varies enough that a few fixed routes no longer express it clearly. Start with rules when the signals and choices are known. A model can propose a task list when the decomposition needs semantic judgment.</p>
+
+        <h3>Validate the plan before dispatching any worker</h3>
+        <figure class="lesson-figure">
+          <div class="diagram">
+            <div class="flow-start flow-node">Orchestrator proposes tasks from the incident and its signals</div>
+            <span class="flow-arrow" aria-hidden="true">↓</span>
+            <div class="flow-start flow-node flow-decision">Host checks worker allowlist, service scope, duplicates and task budget</div>
+            <span class="flow-arrow" aria-hidden="true">↓</span>
+            <ul class="flow-branches" role="list">
+              <li>
+                <span class="flow-arrow" aria-hidden="true">↓</span>
+                <div class="flow-node"><strong>Accepted</strong><br>Dispatch each worker with its task and scoped input.
+                  <span class="flow-arrow" aria-hidden="true">↓</span>
+                  Merge findings by task and flag missing evidence.
+                </div>
+              </li>
+              <li>
+                <span class="flow-arrow" aria-hidden="true">↓</span>
+                <div class="flow-node"><strong>Rejected</strong><br>Return the validation error before running any checks.</div>
+              </li>
+            </ul>
+          </div>
+          <figcaption>The orchestrator decides what evidence to request. Host policy decides what can run, and worker results stay tied to the tasks that produced them.</figcaption>
+        </figure>
+        <p>A worker is a role. A read-only function can satisfy the contract of one scoped task and one structured result. Workers can run concurrently when their tasks are independent. If a task depends on another result, make that dependency explicit before scheduling it.</p>
+
+        <section class="example-brief" id="lesson-3-example">
+          <h3>Notebook example · Build an evidence plan for a 502</h3>
+          <p>Compare two incidents with the same HTTP status and different signals. In plain Python, watch a rule-based orchestrator produce different task lists, reject invalid proposals before dispatch, and preserve findings when one worker is unavailable. The example uses local fixtures.</p>
+          <div class="actions">
+            <a class="file-link" href="https://github.com/bmotevalli/ai-engineering-for-real-world/blob/main/contents/playgrounds/04-agentic-systems/orchestrator-worker/lesson-03-orchestrator-worker.ipynb">Open Lesson 3 notebook</a>
+            <a class="file-link secondary" href="https://github.com/bmotevalli/ai-engineering-for-real-world/raw/refs/heads/main/contents/playgrounds/04-agentic-systems/orchestrator-worker/lesson-03-orchestrator-worker.ipynb">Download .ipynb</a>
+          </div>
+        </section>
+
+        <p id="lesson-3-exercises"><strong>Checkpoint.</strong> Why can two 502 incidents produce different plans? What should the host do if one task exceeds its scope, or if a valid task returns no evidence?</p>
       </article>
 
       <section class="card planned-lessons" aria-labelledby="roadmap-title">
         <h2 id="roadmap-title">Planned lessons</h2>
         <p>Later experiments will cover parallel research, bounded critic loops and coordination failures. The <a href="../AI_Engineering_Course_Map_2026_07_29.html">course map</a> lists project directions for research teams, software delivery and meeting assistants.</p>
-        <ol start="3">
-        <li id="lesson-3">
-          <h3>Orchestrator–Worker Systems</h3>
-          <p>Decompose tasks dynamically; give workers bounded contracts, permissions and budgets.</p>
-        </li>
+        <ol start="4">
         <li id="lesson-4">
           <h3>Agent Handoffs and Shared State</h3>
           <p>Define ownership, task envelopes, local context, shared evidence and conflict handling.</p>

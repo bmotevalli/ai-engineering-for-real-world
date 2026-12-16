@@ -219,12 +219,17 @@ route validated inputs to a bounded evidence plan, and run independent reads
 concurrently. Give reads client-side timeouts and apply an explicit evidence policy
 after the join so partial results stay visible.
 
+Lesson 3 composes a task list from the incident's observed signals. The orchestrator
+proposes tasks, host code validates the full plan against scope and budgets, and
+scoped workers return task-linked evidence. The join preserves partial findings
+and names missing checks. The offline notebook uses a rule-based planner.
+
 ## Course progress
 
 - Current module: Module 04 — Agentic Systems (user requested the transition).
-- Current lesson: Lesson 2 — Chaining, Routing and Parallel Execution. The lesson and notebook are available. Learner exercise completion is unconfirmed.
+- Current lesson: Lesson 3 — Orchestrator–Worker Systems. The lesson and notebook are available. Learner exercise completion is unconfirmed.
 - Previous module: Module 03 material covers Lessons 1–11; retain its first-principles implementation and LangGraph comparison as references. The transition does not assert every prior exercise was completed.
-- Next: After the Lesson 2 notebook and checkpoint, develop Lesson 3 — Orchestrator–Worker Systems.
+- Next: After the Lesson 3 notebook and checkpoint, develop Lesson 4 — Agent Handoffs and Shared State.
 
 Keep this section small and update it when a lesson is genuinely completed. It is a continuity marker, not a project-management system.
 
