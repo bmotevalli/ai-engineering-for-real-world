@@ -49,7 +49,7 @@ The current priority order is:
 9. Evaluation
 10. Production AI Systems
 
-## Active module: Module 03 — AI Agents
+## Module 03 — AI Agents reference
 
 Follow this learning sequence:
 
@@ -190,12 +190,34 @@ Lesson 11 introduces:
 - Provider-specific behavior still leaks through orchestration abstractions.
 - Plain Python remains appropriate for small transparent agents; graph orchestration becomes more valuable for long-running, branching, cyclic, persistent systems.
 
+## Active module: Module 04 — Agentic Systems
+
+Follow the Module 03 style: concise module map, standalone browser walkthrough,
+notebook-first playground, actual cell code and representative outputs, exercises,
+and production trade-offs. Develop one lesson at a time, with plain Python before
+frameworks. The module map is `docs/module-04-agentic-systems/index.html`.
+
+Planned sequence:
+
+1. From an Agent to an Agentic System
+2. Chaining, Routing and Parallel Execution
+3. Orchestrator–Worker Systems
+4. Agent Handoffs and Shared State
+5. Evaluation and Refinement Loops
+6. Reliability, Permissions and Observability
+7. Build a Small System in Python
+8. Compare with LangGraph
+
+Lesson 1 introduces system boundaries, roles versus agents, and host-enforced
+approval. Its notebook uses synthetic observations and scripted proposals, explicitly
+an offline simulation rather than a live model agent. All patch operations are dry runs.
+
 ## Course progress
 
-- Current module: Module 03 — AI Agents
-- Current lesson: Lesson 11 — Compare Agent Frameworks
-- Completed: Lesson 1 — What is an AI Agent?; Lesson 2 — Tool Calling from Scratch in Python; Lesson 3 — The Agent Loop; Lesson 4 — State and Memory; Lesson 5 — Planning; Lesson 6 — Error Handling and Retries; Lesson 7 — Stopping Conditions and Budgets; Lesson 8 — Human-in-the-Loop; Lesson 9 — Deterministic Workflows vs Agents; Lesson 10 — Build a Real Agent from Scratch in Python
-- Next: Work through the Lesson 11 LangGraph comparison, map framework primitives back to the first-principles implementation, then complete Module 03 and move to Module 04 — Agentic Systems.
+- Current module: Module 04 — Agentic Systems (user requested the transition).
+- Current lesson: Lesson 1 — From an Agent to an Agentic System; material available, learner exercise completion not yet confirmed.
+- Previous module: Module 03 material covers Lessons 1–11; retain its first-principles implementation and LangGraph comparison as references. The transition does not assert every prior exercise was completed.
+- Next: Work through the Lesson 1 notebook and checkpoint, then develop Lesson 2 — Chaining, Routing and Parallel Execution.
 
 Keep this section small and update it when a lesson is genuinely completed. It is a continuity marker, not a project-management system.
 
