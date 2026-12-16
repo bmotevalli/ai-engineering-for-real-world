@@ -247,6 +247,7 @@ When editing documentation:
 - GitHub Pages publishes `docs/` as the site root, so relative links that escape `docs/` will fail on the published site.
 - Link to code/notebooks outside `docs/` with an absolute GitHub URL. Use a raw GitHub URL when the intended action is to download a notebook.
 - Keep HTML self-contained unless shared assets clearly improve maintainability.
+- The site-wide look lives in `docs/assets/course-theme.css`, linked right after each page's inline `<style>`. New pages link it too (`assets/` from `docs/`, `../assets/` from a module folder); change colours, type and surfaces there rather than per page.
 - Do not rewrite unrelated content.
 - Check both narrow and wide layouts when making material visual changes.
 

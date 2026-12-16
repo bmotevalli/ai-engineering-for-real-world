@@ -1,5 +1,10 @@
 # Claude Code Guidance
 
+This file sits at the repository root. Course work lives in `contents/`: unless a path
+says otherwise, the course paths below (`AGENTS.md`, `docs/`, `playgrounds/`, `README.md`)
+are relative to `contents/`. The root [AGENTS.md](AGENTS.md) covers the whole workspace,
+including `projects/`; the course's canonical guidance is [contents/AGENTS.md](contents/AGENTS.md).
+
 ## Read `AGENTS.md` first
 
 `AGENTS.md` is the canonical, assistant-independent guidance for this repository. Read it
@@ -29,9 +34,9 @@ Course progress lives in **one place**: the `## Course progress` section of `AGE
 
 When asked to "continue", "do the next lesson", or "continue AI Agents":
 
-1. Read `CLAUDE.md` (this file) and `AGENTS.md`, including the progress section.
-2. Read the active module page, currently [docs/module-03-ai-agents/index.html](docs/module-03-ai-agents/index.html),
-   and the relevant part of [the course map](docs/AI_Engineering_Course_Map_2026_07_29.html).
+1. Read `CLAUDE.md` (this file) and `contents/AGENTS.md`, including the progress section.
+2. Read the active module page, currently [docs/module-03-ai-agents/index.html](contents/docs/module-03-ai-agents/index.html),
+   and the relevant part of [the course map](contents/docs/AI_Engineering_Course_Map_2026_07_29.html).
 3. Inspect any existing playground/project code for the current module.
 4. Resume from the current lesson. **Never restart a module** unless explicitly asked.
 
@@ -108,10 +113,12 @@ The course docs are large, hand-styled, self-contained HTML files (the course ma
 - Platform is **Windows / PowerShell**. The Bash tool is Git Bash — use POSIX syntax there
   and PowerShell syntax in the PowerShell tool; do not mix them.
 - Prefer Read/Edit/Write/Grep/Glob over shell equivalents for file work.
-- Reference files as clickable relative markdown links, e.g. [AGENTS.md](AGENTS.md).
+- Reference files as clickable relative markdown links, e.g. [contents/AGENTS.md](contents/AGENTS.md).
 
 ## Claude behaviour in this repository
 
+- **Do not create a new branch** when asked for a change or addition. Work on the current branch.
+- **Do not commit changes.** Leave all edits uncommitted for the user to review and commit.
 - **Do not spawn subagents** unless explicitly asked. Lessons are conversational; a subagent
   loses the teaching thread.
 - Ask before installing dependencies or adding a framework. Minimal dependencies is a course

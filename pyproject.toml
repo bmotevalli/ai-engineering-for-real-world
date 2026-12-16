@@ -1,0 +1,28 @@
+[project]
+name = "ai-engineering-for-real-world"
+version = "0.1.0"
+description = "Shared environment for the course playgrounds and notebooks in contents/"
+readme = "README.md"
+requires-python = ">=3.11"
+# Mirrors contents/requirements.txt (kept for pip users). Add new course
+# dependencies with `uv add <pkg>` here and mirror them there.
+dependencies = [
+    # Provider SDKs
+    "openai>=1.99.0",
+    # HTTP clients
+    "requests>=2.32.0",
+    # Configuration
+    "python-dotenv>=1.0.0",
+    # Notebook environment for playgrounds and examples
+    "jupyterlab>=4.0.0",
+    "ipykernel>=6.29.0",
+    # Testing for playground host logic
+    "pytest>=8.0.0",
+    # Agent orchestration framework comparison (Module 03 Lesson 11)
+    "langgraph>=1.2,<2",
+]
+
+[tool.uv]
+# Course environment only, not an installable package. projects/* keep their
+# own environments and are deliberately not uv workspace members.
+package = false

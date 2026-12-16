@@ -7,7 +7,7 @@ A practical, Python-first learning workspace and living course for modern AI eng
 - [AI Engineering Course Map](docs/AI_Engineering_Course_Map_2026_07_29.html)
 - [Module 03 — AI Agents](docs/module-03-ai-agents/index.html)
 - [Repository guidance and course progress](AGENTS.md) — canonical for repository purpose, teaching approach, engineering standards, and course progress
-- [Claude Code guidance](CLAUDE.md) — Claude-specific working instructions
+- [Claude Code guidance](../CLAUDE.md) — Claude-specific working instructions
 
 ## Current progress
 
