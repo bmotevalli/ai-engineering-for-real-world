@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lesson 1 — From an Agent to an Agentic System</title><style>
+:root{--bg:#f4f6f8;--paper:#fff;--ink:#24292f;--muted:#6e7781;--line:#d0d7de;--blue:#0969da;--code:#f6f8fa;--warn:#fff8c5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}.topin{max-width:1100px;margin:auto;padding:12px 20px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}.top a{color:var(--blue);text-decoration:none;font-weight:600}.actions{display:flex;gap:10px;flex-wrap:wrap}.button{display:inline-block;background:var(--blue);color:#fff!important;padding:8px 12px;border-radius:7px;text-decoration:none}.wrap{max-width:1100px;margin:28px auto;padding:0 16px 60px}.notebook{background:var(--paper);border:1px solid var(--line);box-shadow:0 3px 14px rgba(31,35,40,.08)}.nb-head{padding:20px 24px;border-bottom:1px solid var(--line);background:#fbfcfd}.nb-head h1{margin:0 0 6px;font-size:1.45rem}.nb-head p{margin:0;color:var(--muted)}.cell{display:grid;grid-template-columns:78px 1fr;border-bottom:1px solid #eaeef2}.prompt{padding:18px 10px;text-align:right;color:#8c959f;font:12px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace}.cell-body{padding:18px 24px;min-width:0}.markdown-cell .cell-body{background:#fff}.code-cell .cell-body{background:#fbfcfd}h1,h2,h3{line-height:1.25}h2{font-size:1.35rem;margin-top:10px}h3{font-size:1.12rem}pre{overflow:auto;background:var(--code);border:1px solid var(--line);border-radius:6px;padding:14px;margin:10px 0;font:13px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace}.code-cell pre{background:#0d1117;color:#e6edf3;border-color:#30363d}blockquote{margin:14px 0;padding:10px 16px;border-left:4px solid var(--blue);background:#f6f8fa}.note{max-width:1100px;margin:0 auto 16px;padding:0 16px;color:var(--muted)}.warning{background:var(--warn);border:1px solid #d4a72c;border-radius:8px;padding:12px 14px}.flow{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;background:#f6f8fa;border:1px solid var(--line);border-radius:8px;padding:14px;white-space:pre;overflow:auto}@media(max-width:650px){.cell{grid-template-columns:1fr}.prompt{text-align:left;padding:8px 14px;border-bottom:1px solid #eee}.cell-body{padding:16px}}
+
+table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{padding:10px;border:1px solid var(--line);text-align:left;overflow-wrap:anywhere}pre.output{background:var(--code);color:var(--ink)}details{padding:12px;border:1px solid var(--line);border-radius:8px}summary{cursor:pointer;font-weight:600}</style>
+<link rel="stylesheet" href="../assets/course-theme.css"></head><body>
+<nav class="top"><div class="topin"><a href="index.html">← Module 04 — Agentic Systems</a><div class="actions"><a class="button" href="https://github.com/bmotevalli/ai-engineering-for-real-world/raw/refs/heads/main/contents/playgrounds/04-agentic-systems/from-agent-to-system/lesson-01-from-agent-to-system.ipynb">Download .ipynb</a><a href="https://github.com/bmotevalli/ai-engineering-for-real-world/tree/main/contents/playgrounds/04-agentic-systems/from-agent-to-system">Open playground</a></div></div></nav>
+<main class="wrap"><article class="notebook"><header class="nb-head"><h1>Lesson 1 — From an Agent to an Agentic System</h1><p>Module 04 · First principles · Offline architecture experiment</p></header><section class="cell markdown-cell"><div class="prompt">Markdown</div><div class="cell-body"><h2>From an agent to a system</h2><p>Module 03 built the individual agent loop. Module 04 studies the application around it: orchestration, specialised roles, state ownership, coordination and operational boundaries.</p><blockquote>An agentic system may contain one agent or several. A role name alone does not make a component an agent.</blockquote><p>By the end, you should be able to locate the model-controlled decision boundary, distinguish a workflow from an agent, allocate system responsibilities, and enforce approval in host code.</p></div></section><section class="cell markdown-cell"><div class="prompt">Markdown</div><div class="cell-body"><h2>Who chooses the next step?</h2><table><thead><tr><th>Architecture</th><th>Next-step control</th><th>Example</th></tr></thead><tbody><tr><td>Fixed workflow</td><td>Code chooses the stages</td><td>Extract, summarise, validate</td></tr><tr><td>Agent</td><td>Model proposes actions from observations</td><td>Investigate an unfamiliar failure</td></tr><tr><td>Hybrid</td><td>Code controls stages around a bounded agent</td><td>Investigate, review, approve, execute</td></tr></tbody></table><p>A fixed sequence of researcher, writer and critic model calls remains a workflow. Model-generated prose is not the same as model-directed control flow. The host retains validation and execution authority in every architecture.</p></div></section><section class="cell markdown-cell"><div class="prompt">Markdown</div><div class="cell-body"><h2>Scenario: a deployment investigation</h2><blockquote>The API returns 502 errors after a deployment. Investigate and recommend a fix.</blockquote><p>We use synthetic observations and a scripted decision source to expose the system boundary without API costs or cluster access. The scripted source stands in for model proposals; <strong>this simulation is not itself an LLM agent</strong>. Module 03 contains the live model loop. Later Module 04 lessons will connect orchestration patterns to real model calls. No Kubernetes changes are made.</p></div></section><section class="cell markdown-cell"><div class="prompt">Markdown</div><div class="cell-body"><h2>1. Keep observations separate from decisions</h2><p>These read-only fixtures represent tool results. The host knows how to execute each tool, but the decision source chooses which tool to request. Change a fixture later to explore whether the proposed diagnosis still fits the evidence.</p></div></section><section class="cell code-cell"><div class="prompt">In [1]</div><div class="cell-body"><pre><code>from dataclasses import dataclass, field
+from typing import Callable
+
+@dataclass
+class InvestigationState:
+    observations: dict[str, str] = field(default_factory=dict)
+    trace: list[str] = field(default_factory=list)
+    status: str = &quot;running&quot;
+    recommendation: str | None = None
+
+READ_TOOLS: dict[str, Callable[[], str]] = {
+    &quot;inspect_pods&quot;: lambda: &quot;Pods are ready; labels are app=api-v2.&quot;,
+    &quot;inspect_service&quot;: lambda: &quot;Service selector is app=api-v1; endpoints are empty.&quot;,
+    &quot;read_logs&quot;: lambda: &quot;Application startup completed; no application errors.&quot;,
+}
+print(&quot;Allowed read tools:&quot;, &quot;, &quot;.join(READ_TOOLS))
+</code></pre><p>Output from this cell:</p><pre class="output"><code>Allowed read tools: inspect_pods, inspect_service, read_logs
+</code></pre></div></section><section class="cell markdown-cell"><div class="prompt">Markdown</div><div class="cell-body"><h2>2. Make the decision boundary explicit</h2><p>A production adapter would ask a model and validate its structured proposal. Here an iterator supplies reproducible proposals. The host checks the tool allowlist and step budget. Structured outcomes distinguish completion, budget exhaustion and invalid proposals. Returning a recommendation does not grant authority to execute it.</p></div></section><section class="cell code-cell"><div class="prompt">In [2]</div><div class="cell-body"><pre><code>def investigate(decide: Callable[[InvestigationState], str], *, max_steps: int = 4) -&gt; InvestigationState:
+    if max_steps &lt; 1:
+        raise ValueError(&quot;max_steps must be positive&quot;)
+    state = InvestigationState()
+    for _ in range(max_steps):
+        action = decide(state)
+        state.trace.append(f&quot;proposal: {action}&quot;)
+        if action == &quot;finish&quot;:
+            required = {&quot;inspect_pods&quot;, &quot;inspect_service&quot;}
+            if not required.issubset(state.observations):
+                state.status = &quot;insufficient_evidence&quot;
+                return state
+            state.recommendation = &quot;Review the service selector against the pod labels.&quot;
+            state.status = &quot;completed&quot;
+            return state
+        if action not in READ_TOOLS:
+            state.status = &quot;invalid_proposal&quot;
+            return state
+        state.observations[action] = READ_TOOLS[action]()
+        state.trace.append(f&quot;observation: {state.observations[action]}&quot;)
+    state.status = &quot;step_budget_exhausted&quot;
+    return state
+
+proposals = iter([&quot;inspect_pods&quot;, &quot;inspect_service&quot;, &quot;finish&quot;])
+result = investigate(lambda state: next(proposals))
+print(&quot;\n&quot;.join(result.trace))
+print(&quot;Status:&quot;, result.status)
+print(&quot;Recommendation:&quot;, result.recommendation)
+</code></pre><p>Output from this cell:</p><pre class="output"><code>proposal: inspect_pods
+observation: Pods are ready; labels are app=api-v2.
+proposal: inspect_service
+observation: Service selector is app=api-v1; endpoints are empty.
+proposal: finish
+Status: completed
+Recommendation: Review the service selector against the pod labels.
+</code></pre></div></section><section class="cell markdown-cell"><div class="prompt">Markdown</div><div class="cell-body"><h2>What this trace proves</h2><p>The host loop does not hardcode the tool order. The injected decision source supplies the order; a real agent would use model decisions based on observations. Our fixture does not demonstrate model reasoning, diagnostic accuracy, or live API reliability.</p><p>The finish check verifies required observations exist, not that a diagnosis is correct. Those are separate evaluation concerns.</p></div></section><section class="cell markdown-cell"><div class="prompt">Markdown</div><div class="cell-body"><h2>3. Place approval at the execution boundary</h2><p>Prompts should explain approval policy, and deterministic host code must enforce it. For this local example the proposed patch is an immutable value; approval binds to that exact value. The approval object represents a trusted application decision, not model output. <strong>The dry run never contacts a cluster.</strong></p><p>Production approval also needs authenticated approver identity, scope, expiry, durable records, replay protection, current-state revalidation and idempotent execution. This equality check is only a teaching slice of that boundary.</p></div></section><section class="cell code-cell"><div class="prompt">In [3]</div><div class="cell-body"><pre><code>@dataclass(frozen=True)
+class PatchProposal:
+    namespace: str
+    service: str
+    selector: str
+
+def dry_run_patch(proposal: PatchProposal, *, approved: PatchProposal | None) -&gt; str:
+    if proposal.namespace != &quot;training&quot;:
+        raise PermissionError(&quot;Namespace is outside the allowed scope&quot;)
+    if approved is None or approved != proposal:
+        return &quot;waiting_for_approval&quot;
+    return f&quot;dry_run_only: {proposal.service} selector would become {proposal.selector}&quot;
+
+proposal = PatchProposal(&quot;training&quot;, &quot;api&quot;, &quot;app=api-v2&quot;)
+print(dry_run_patch(proposal, approved=None))
+print(dry_run_patch(proposal, approved=proposal))
+changed_proposal = PatchProposal(&quot;training&quot;, &quot;api&quot;, &quot;app=other&quot;)
+print(dry_run_patch(changed_proposal, approved=proposal))
+</code></pre><p>Output from this cell:</p><pre class="output"><code>waiting_for_approval
+dry_run_only: api selector would become app=api-v2
+waiting_for_approval
+</code></pre></div></section><section class="cell markdown-cell"><div class="prompt">Markdown</div><div class="cell-body"><h2>4. Observe termination and rejected actions</h2><p>An execution-capable action is not in the investigator tool registry. The same host also stops an investigation when its step budget is exhausted. These examples inspect the control boundary; they do not rely on the model obeying a prompt.</p></div></section><section class="cell code-cell"><div class="prompt">In [4]</div><div class="cell-body"><pre><code>print(&quot;Unapproved tool:&quot;, investigate(lambda state: &quot;patch_service&quot;).status)
+print(&quot;Budget:&quot;, investigate(lambda state: &quot;read_logs&quot;, max_steps=2).status)
+print(&quot;Premature finish:&quot;, investigate(lambda state: &quot;finish&quot;).status)
+try:
+    dry_run_patch(PatchProposal(&quot;production&quot;, &quot;api&quot;, &quot;app=api-v2&quot;), approved=None)
+except PermissionError as exc:
+    print(&quot;Scope:&quot;, exc)
+</code></pre><p>Output from this cell:</p><pre class="output"><code>Unapproved tool: invalid_proposal
+Budget: step_budget_exhausted
+Premature finish: insufficient_evidence
+Scope: Namespace is outside the allowed scope
+</code></pre></div></section><section class="cell markdown-cell"><div class="prompt">Markdown</div><div class="cell-body"><h2>System responsibilities and specialised roles</h2><table><thead><tr><th>Responsibility</th><th>Owner</th></tr></thead><tbody><tr><td>Choose the next investigative action</td><td>Model inside a bounded agent</td></tr><tr><td>Validate proposals and restrict tools</td><td>Host code</td></tr><tr><td>Store evidence and approval status</td><td>Application state</td></tr><tr><td>Enforce budgets and permissions</td><td>Host code</td></tr><tr><td>Judge whether remediation is acceptable</td><td>Authorised human, supported by policy</td></tr><tr><td>Execute and audit approved side effects</td><td>Application executor</td></tr></tbody></table><p>Planner, researcher, writer, critic, verifier, executor and coordinator are responsibilities. They need not become seven agents. A verifier may be a deterministic check; a writer may be one model call.</p><p>Separate agents become useful when independent work, context isolation or different permissions justify the coordination overhead. Compare quality, total tokens, latency, duplicate work and failure rates before adopting a more complex topology.</p></div></section><section class="cell markdown-cell"><div class="prompt">Markdown</div><div class="cell-body"><h2>Exercises and checkpoint</h2><ol><li>Change the scripted order to <code>inspect_service, inspect_pods, finish</code>. Explain why the host loop stays unchanged.</li><li>Request <code>read_logs</code> repeatedly. What ends the run?</li><li>Modify a proposal after approval. Why must approval be requested again?</li><li>Make service and pod labels match. Which recommendation logic must be improved before this is a useful diagnostic application?</li><li>Design a fixed researcher-writer-critic chain. Identify what would need to change for it to contain an agentic region.</li></ol><p><strong>Checkpoint:</strong> explain agent versus system, workflow versus agent, roles versus agents, and why prompt instructions cannot enforce approval.</p><details><summary>Approval exercise discussion</summary><p>Use both: the prompt explains the policy and host code enforces it. A request without valid approval must return a waiting or denied outcome without executing a patch. Model output must never create the approval record.</p></details><p><strong>Next:</strong> Lesson 2 — Chaining, Routing and Parallel Execution.</p></div></section><section class="cell markdown-cell"><div class="prompt">Markdown</div><div class="cell-body"><h2>Further reading</h2><p><a href="https://www.anthropic.com/engineering/building-effective-agents">Anthropic: Building effective agents</a> distinguishes predefined workflows from model-directed agents and describes composition patterns. Our teaching example illustrates those boundaries with an offline simulation.</p></div></section></article></main></body></html>
