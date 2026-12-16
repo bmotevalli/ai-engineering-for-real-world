@@ -9,7 +9,7 @@ the trace, explicit stop outcomes, rejected tools, namespace scope and exact-pro
 approval boundary. Every patch result is a dry run; nothing is changed externally.
 Stored outputs were produced by executing the cells in order.
 
-Read the matching browser walkthrough:
-https://bmotevalli.github.io/ai-engineering-for-real-world/module-04-agentic-systems/lesson-01-from-agent-to-system.html
+Read the lesson overview:
+https://bmotevalli.github.io/ai-engineering-for-real-world/module-04-agentic-systems/index.html#lesson-1
 
 Next: Lesson 2 develops chaining, routing and parallel execution incrementally.

@@ -2,6 +2,8 @@
 
 ## Repository purpose
 
+When developing or reviewing course lessons, follow the [AI Engineering Course skill](skills/ai-engineering-course/SKILL.md) for the lesson structure and notebook examples.
+
 This repository is both a practical AI engineering learning workspace and a living course/reference. Use it to develop modern AI engineering skills through concise explanations, hands-on experiments, small playgrounds, realistic projects, architecture discussions, and production trade-offs.
 
 The emphasis is practical AI engineering. Do not spend time teaching beginner Python, general software engineering, or deep mathematical ML theory unless it is necessary for the current topic.
@@ -192,10 +194,10 @@ Lesson 11 introduces:
 
 ## Active module: Module 04 — Agentic Systems
 
-Follow the Module 03 style: concise module map, standalone browser walkthrough,
-notebook-first playground, actual cell code and representative outputs, exercises,
-and production trade-offs. Develop one lesson at a time, with plain Python before
-frameworks. The module map is `docs/module-04-agentic-systems/index.html`.
+Use `docs/module-04-agentic-systems/index.html` for the module overview and
+conceptual lessons. Add each lesson to the navigator and link its runnable
+notebook from the example brief. Develop one lesson at a time, with plain Python
+before frameworks.
 
 Planned sequence:
 
@@ -212,12 +214,17 @@ Lesson 1 introduces system boundaries, roles versus agents, and host-enforced
 approval. Its notebook uses synthetic observations and scripted proposals, explicitly
 an offline simulation rather than a live model agent. All patch operations are dry runs.
 
+Lesson 2 composes a deterministic incident-triage workflow. Chain dependent stages,
+route validated inputs to a bounded evidence plan, and run independent reads
+concurrently. Give reads client-side timeouts and apply an explicit evidence policy
+after the join so partial results stay visible.
+
 ## Course progress
 
 - Current module: Module 04 — Agentic Systems (user requested the transition).
-- Current lesson: Lesson 1 — From an Agent to an Agentic System; material available, learner exercise completion not yet confirmed.
+- Current lesson: Lesson 2 — Chaining, Routing and Parallel Execution. The lesson and notebook are available. Learner exercise completion is unconfirmed.
 - Previous module: Module 03 material covers Lessons 1–11; retain its first-principles implementation and LangGraph comparison as references. The transition does not assert every prior exercise was completed.
-- Next: Work through the Lesson 1 notebook and checkpoint, then develop Lesson 2 — Chaining, Routing and Parallel Execution.
+- Next: After the Lesson 2 notebook and checkpoint, develop Lesson 3 — Orchestrator–Worker Systems.
 
 Keep this section small and update it when a lesson is genuinely completed. It is a continuity marker, not a project-management system.
 
@@ -236,9 +243,7 @@ When a useful experiment is completed, consider whether it contains durable lear
 
 The high-level course map lives at `docs/AI_Engineering_Course_Map_2026_07_29.html`. Detailed module material belongs in a dedicated folder such as `docs/module-03-ai-agents/`.
 
-The module `index.html` is a concise learning map: it should explain each lesson's core concepts, give a short briefing for examples, and link to the detailed lesson exercise. Do not duplicate a long notebook/code walkthrough inside the module index.
-
-Detailed hands-on lessons should use a dedicated browser page such as `lesson-03-agent-loop.html`. That page mirrors the runnable notebook and is where the full teaching walkthrough belongs.
+Follow the course skill for module pages. Module 03 is the reference for teaching the concepts before linking examples, and existing optional browser walkthroughs stay on dedicated pages.
 
 Update documentation incrementally when work creates durable value, such as:
 
@@ -250,9 +255,9 @@ Update documentation incrementally when work creates durable value, such as:
 
 Do not turn every chat or coding session into documentation. Keep the course concise enough to remain a useful long-term reference.
 
-### Detailed lesson pages must be followable on their own
+### Optional browser walkthroughs must be followable on their own
 
-A lesson-specific HTML page should let a reader follow the whole exercise in the browser without opening an editor.
+A dedicated walkthrough, when needed, should let a reader follow the whole exercise in the browser without opening an editor.
 
 - Mirror the notebook sequence: short explanation, actual cell code, then what its output demonstrates.
 - Use the real notebook code, not unrelated pseudo-code, and keep the browser page and notebook in the same conceptual order.

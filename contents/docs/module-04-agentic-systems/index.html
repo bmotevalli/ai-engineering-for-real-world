@@ -1,12 +1,350 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Module 04 — Agentic Systems</title><style>
-:root{--bg:#eef3f8;--panel:#fff;--ink:#1f2d3d;--muted:#617286;--brand:#174f7a;--brand2:#2c78b8;--line:#dbe5ef;--soft:#f6f9fc;--accent:#dfefff;--code:#102a3d}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,"Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}a{color:var(--brand2)}
-.hero{background:linear-gradient(135deg,#123f63 0%,#236b9e 55%,#4a91c5 100%);color:#fff;padding:28px 24px 58px}.hero-inner,.page{max-width:1120px;margin:auto}.back{display:inline-block;color:#fff;text-decoration:none;font-weight:700;margin-bottom:28px;opacity:.92}.back:hover{opacity:1;text-decoration:underline}.breadcrumb{font-size:.84rem;letter-spacing:.04em;opacity:.82;margin-bottom:12px}.eyebrow{font-size:.84rem;letter-spacing:.14em;text-transform:uppercase;opacity:.85;font-weight:700}h1{font-size:clamp(2.4rem,6vw,4.5rem);line-height:1.04;margin:10px 0 18px;max-width:900px}.lead{font-size:1.14rem;max-width:880px;margin:0;opacity:.96}.hero-tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}.hero-tags span{padding:7px 11px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);border-radius:999px;font-size:.88rem}
-.page{padding:30px 20px 70px}.card,.lesson{background:var(--panel);border:1px solid rgba(219,229,239,.8);border-radius:18px;box-shadow:0 8px 30px rgba(23,79,122,.07);padding:clamp(20px,4vw,36px);margin-bottom:24px}.lesson>header{border-bottom:1px solid var(--line);margin-bottom:28px;padding-bottom:18px}h2{color:var(--brand);font-size:clamp(1.55rem,3vw,2.15rem);line-height:1.2;margin:0 0 14px}h3{color:#294f6c;font-size:1.25rem;line-height:1.3;margin:36px 0 10px}h4{color:var(--brand);margin:0 0 8px;font-size:1.08rem}p{margin:10px 0 16px}.muted{color:var(--muted)}.objective{border-left:5px solid var(--brand2)}.lesson-status{display:inline-block;margin-left:8px;padding:3px 9px;border-radius:999px;background:#e6f4ff;color:#174f7a;font-size:.76rem;font-weight:800;vertical-align:middle}.callout{margin:20px 0;padding:18px 20px;border:1px solid #bdd9ee;border-left:5px solid var(--brand2);border-radius:0 12px 12px 0;background:#f4faff}.callout.warning{border-color:#edcf8e;border-left-color:#c78316;background:#fff9ed}.callout p:last-child{margin-bottom:0}.protocol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:stretch;margin:20px 0}.protocol>div{padding:14px 10px;border:1px solid var(--line);border-radius:11px;background:var(--soft);text-align:center;font-size:.88rem}.protocol strong{display:block;color:var(--brand)}
-.file-link{display:inline-block;padding:10px 14px;border-radius:9px;background:var(--brand);color:#fff;text-decoration:none;font-weight:800;margin:4px 8px 4px 0}.file-link.secondary{background:#fff;color:var(--brand);border:1px solid #b9d0e3}.file-link:hover{text-decoration:underline}.roadmap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;counter-reset:item;padding:0;list-style:none;margin:20px 0 0}.roadmap li{counter-increment:item;display:flex;align-items:center;gap:12px;background:var(--soft);border:1px solid var(--line);border-radius:11px;padding:11px 13px}.roadmap li::before{content:counter(item,decimal-leading-zero);color:var(--brand);font-weight:800;font-size:.82rem}
-pre{margin:16px 0 22px;padding:18px 20px;overflow:auto;border-radius:12px;background:var(--code);color:#e8f5ff;font:.92rem/1.55 Consolas,"SFMono-Regular",monospace;white-space:pre}code{font-family:Consolas,"SFMono-Regular",monospace}.inline-flow{background:#eaf4fc;color:#163e5c;border:1px solid #cfe2f1}blockquote{margin:20px 0;padding:17px 20px;background:#edf7ff;border-left:5px solid var(--brand2);border-radius:0 12px 12px 0;color:#173f5d;font-size:1.08rem}.definition{font-size:1.24rem;font-weight:700;background:linear-gradient(90deg,#e3f2ff,#f6fbff)}.grid-2,.grid-4,.checkpoint-grid{display:grid;gap:16px}.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}.checkpoint-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.component,.mini-card{border:1px solid var(--line);background:var(--soft);border-radius:14px;padding:20px;min-width:0}.component{border-top:5px solid var(--brand2)}.component-number{display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center;border-radius:9px;background:var(--brand);color:#fff;font-weight:800;margin-bottom:12px}ul{padding-left:22px}.compare{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:stretch}.compare>div{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0}.compare .versus{align-self:center;border:0;background:var(--brand);color:#fff;width:44px;height:44px;padding:9px;text-align:center;border-radius:50%;font-size:.75rem;font-weight:800}.principle{background:linear-gradient(135deg,#174f7a,#2c78b8);color:#fff;border-radius:15px;padding:22px 24px;margin:24px 0;font-size:1.18rem;text-align:center}.principle strong{display:block;font-size:1.28rem}.continuum{padding:22px;background:var(--soft);border:1px solid var(--line);border-radius:14px;overflow:auto}.continuum-labels{display:flex;justify-content:space-between;font-weight:700;color:var(--brand)}.continuum-line{height:5px;margin:13px 0 18px;background:linear-gradient(90deg,#9fc5e2,#174f7a);position:relative}.continuum-line::after{content:"";position:absolute;right:-1px;top:-6px;border-left:13px solid #174f7a;border-top:8px solid transparent;border-bottom:8px solid transparent}.continuum-steps{display:flex;justify-content:space-between;gap:15px;min-width:720px;font-size:.8rem;text-align:center}.continuum-steps span{max-width:95px}.exercise{border:2px solid #bdd9ee;background:linear-gradient(180deg,#fff,#f4faff)}details{margin-top:20px;border:1px solid var(--line);border-radius:12px;background:#fff}summary{cursor:pointer;padding:15px 18px;color:var(--brand);font-weight:800}details[open] summary{border-bottom:1px solid var(--line)}.answers{padding:5px 20px 16px}.example-brief{border:1px solid #bdd9ee;background:linear-gradient(180deg,#f9fcff,#eef7ff);border-radius:14px;padding:22px;margin:24px 0}.example-brief h3{margin-top:0}.example-brief.secondary-example{background:linear-gradient(180deg,#fff,#f7f9fb);border-color:var(--line)}.example-label{display:inline-block;margin-bottom:8px;padding:4px 9px;border-radius:999px;background:#dfefff;color:var(--brand);font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em}.example-actions{margin-top:18px}.next{background:linear-gradient(135deg,#123f63,#2c78b8);color:#fff;border-radius:18px;padding:28px 30px;box-shadow:0 8px 30px rgba(23,79,122,.16)}.next small{letter-spacing:.1em;text-transform:uppercase;opacity:.8;font-weight:700}.next h2{color:#fff;margin:7px 0 10px}.next pre{background:rgba(8,29,44,.55);border:1px solid rgba(255,255,255,.15)}footer{text-align:center;color:var(--muted);padding:25px 20px 40px}
-@media(max-width:800px){.grid-2,.grid-4,.checkpoint-grid,.compare{grid-template-columns:1fr}.compare .versus{justify-self:center}.roadmap{grid-template-columns:1fr}.protocol{grid-template-columns:1fr 1fr}.protocol>div:last-child{grid-column:1/-1}}@media(max-width:520px){.hero{padding:22px 18px 42px}.page{padding:20px 12px 50px}.card,.lesson{border-radius:14px;padding:20px 16px}pre{margin-left:-5px;margin-right:-5px;padding:15px;font-size:.82rem}}
-</style><link rel="stylesheet" href="../assets/course-theme.css"></head><body>
-<header class="hero"><div class="hero-inner"><a class="back" href="../AI_Engineering_Course_Map_2026_07_29.html">← Course map</a><div class="eyebrow">Module 04</div><h1>Agentic Systems</h1><p class="lead">Compose agents, workflows, tools and state into applications with explicit coordination and authority boundaries.</p><div class="hero-tags"><span>Python first</span><span>Notebook experiments</span><span>Minimum necessary autonomy</span></div></div></header>
-<main class="page"><section class="card objective"><h2>From an agent loop to application architecture</h2><p>Module 03 covered the individual agent. This module examines composition: who assigns work, what context each component receives, how results are merged, and who may execute actions.</p><p>Follow the same learning loop: concepts → playground → mini-project → production trade-offs → exercises. Start with explicit Python and introduce frameworks after the mechanism is understood.</p><p><a href="../module-03-ai-agents/index.html">Review Module 03</a>. Lesson 1 is available; later lessons are planned. Availability does not imply learner completion.</p></section><section class="card"><h2>Lesson 1 — From an Agent to an Agentic System</h2><p>Locate decision boundaries; distinguish roles from agents. Use an offline investigation and approval simulation.</p><p><a class="file-link" href="lesson-01-from-agent-to-system.html">Open Lesson 1</a></p><p>Available: complete browser walkthrough, executable notebook, captured outputs and exercises.</p></section><section class="card"><h2>Lesson 2 — Chaining, Routing and Parallel Execution</h2><p>Compose fixed stages, choose bounded routes and merge independent work. Compare latency and failure behaviour.</p><p class="muted">Planned — developed one lesson at a time.</p></section><section class="card"><h2>Lesson 3 — Orchestrator–Worker Systems</h2><p>Decompose tasks dynamically; give workers bounded contracts, permissions and budgets.</p><p class="muted">Planned — developed one lesson at a time.</p></section><section class="card"><h2>Lesson 4 — Agent Handoffs and Shared State</h2><p>Define ownership, task envelopes, local context, shared evidence and conflict handling.</p><p class="muted">Planned — developed one lesson at a time.</p></section><section class="card"><h2>Lesson 5 — Evaluation and Refinement Loops</h2><p>Separate critic feedback from verification; measure improvement and cap revisions.</p><p class="muted">Planned — developed one lesson at a time.</p></section><section class="card"><h2>Lesson 6 — Reliability, Permissions and Observability</h2><p>Track global budgets, partial failures, audit events, approvals and termination across components.</p><p class="muted">Planned — developed one lesson at a time.</p></section><section class="card"><h2>Lesson 7 — Build a Small System in Python</h2><p>Integrate planning, evidence gathering, writing and verification with explicit host control.</p><p class="muted">Planned — developed one lesson at a time.</p></section><section class="card"><h2>Lesson 8 — Compare with LangGraph</h2><p>Map the working Python system to graph orchestration and assess what the framework changes.</p><p class="muted">Planned — developed one lesson at a time.</p></section><section class="card"><h2>Roles are responsibilities</h2><p>Planner, researcher, writer, critic, verifier, executor and coordinator do not automatically require separate agents. Begin with the smallest useful system. Compare output quality, evidence coverage, token cost, latency, duplicated work and failure rates before expanding it.</p><p>Experiments will include parallel research, bounded critic loops and coordination failures. The course map retains research-team, software-delivery and meeting-assistant project directions; later lessons will select a small implementation as we progress.</p></section></main><footer>AI Engineering · Module 04 · Agentic Systems</footer></body></html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Module 04 — Agentic Systems</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; line-height: 1.65; }
+    h1, h2, h3 { line-height: 1.2; }
+    h2 { margin-top: 0; }
+    [id] { scroll-margin-block-start: 1.25rem; }
+    .hero { padding: 28px 24px 48px; }
+    .hero-inner, .module-layout { max-width: 1280px; margin: auto; }
+    .hero h1 { font-size: clamp(2.4rem, 6vw, 4.5rem); margin: 12px 0 14px; }
+    .hero .eyebrow { margin-top: 24px; font-size: .85rem; text-transform: uppercase; letter-spacing: .14em; }
+    .hero .lead { max-width: 68ch; margin: 0; font-size: 1.14rem; }
+    .module-layout {
+      display: grid;
+      grid-template-columns: minmax(220px, 260px) minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+      padding: 28px 24px 48px;
+    }
+    .lesson-nav {
+      position: sticky;
+      top: 16px;
+      max-height: calc(100vh - 32px);
+      overflow: auto;
+      padding: 16px;
+      border-radius: 16px;
+    }
+    .lesson-nav h2 { margin: 0 0 8px; font-size: 1.15rem; }
+    .lesson-nav ol { padding-left: 1.6em; }
+    .lesson-nav li { padding-left: 2px; }
+    .lesson-nav ul { list-style: none; padding-left: 10px; border-left: 1px solid var(--line); }
+    .lesson-nav a { display: block; padding: 6px 8px; text-decoration: none; line-height: 1.35; font-size: .9rem; }
+    .objective, .lesson, .planned-lessons { padding: clamp(16px, 4vw, 28px); margin: 0 0 20px; }
+    .objective p:last-child { margin-bottom: 0; }
+    .lesson > header { padding-bottom: 12px; margin-bottom: 20px; }
+    .lesson > header h2 { margin-bottom: 8px; }
+    .lesson > header p { margin: 0; color: var(--muted); }
+    .lesson h3 { font-size: 1.16rem; }
+    .lesson-figure { margin: 16px 0 24px; container-type: inline-size; }
+    .lesson-figure figcaption { margin-top: 8px; color: var(--muted); font-size: .9rem; }
+    .lesson-table { width: 100%; table-layout: fixed; text-align: left; line-height: 1.45; font-size: .92rem; }
+    .lesson-table th, .lesson-table td { padding: clamp(6px, 1.4vw, 10px); vertical-align: top; overflow-wrap: anywhere; }
+    .lesson-table th:first-child { width: 40%; }
+    .architecture-table th:first-child { width: 26%; }
+    .lesson-table th[scope="row"] { background: var(--panel); }
+    .diagram {
+      padding: clamp(10px, 3vw, 20px);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--soft);
+      font-size: .92rem;
+      line-height: 1.4;
+    }
+    .flow-node {
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      text-align: center;
+    }
+    .flow-decision { background: var(--t-primary-soft); color: var(--t-primary-ink); font-weight: 700; }
+    .flow-start { width: min(100%, 28rem); margin-inline: auto; }
+    .flow-arrow { display: block; text-align: center; color: var(--t-primary-ink); line-height: 1.4; font-size: 1.1rem; }
+    .flow-branches {
+      --branches: 2;
+      --branch-inset: 25%;
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(var(--branches), minmax(0, 1fr));
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .flow-branches::before {
+      content: "";
+      position: absolute;
+      inset: 0 var(--branch-inset) auto;
+      border-top: 1px solid var(--t-primary);
+    }
+    .flow-branches > li { display: flex; flex-direction: column; }
+    .flow-branches .flow-node { flex: 1; }
+    .routing-branches { --branches: 3; --branch-inset: 16.667%; }
+    .parallel-checks {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px;
+      margin: 6px 0;
+      padding: 0;
+      list-style: none;
+    }
+    .parallel-checks li { background: var(--t-accent-soft); border-radius: 6px; padding: 4px; }
+    .timing-axis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr)) 0;
+      color: var(--muted);
+      font-size: .78rem;
+    }
+    .timing-axis span:nth-child(2), .timing-axis span:nth-child(3) { justify-self: start; transform: translateX(-50%); }
+    .timing-axis span:last-child { justify-self: end; white-space: nowrap; }
+    .timing-track {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin: 4px 0;
+      min-height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--panel);
+    }
+    .timing-track span { display: grid; place-items: center; padding: 3px; text-align: center; font-size: .8rem; }
+    .timing-endpoint { grid-column: 1 / 3; background: var(--t-primary-soft); color: var(--t-primary-ink); }
+    .timing-pod { grid-column: 1; background: var(--t-accent-soft); }
+    .timing-serial .timing-pod { grid-column: 3; }
+    .timing-label { margin: 10px 0 4px; }
+    .example-brief { padding: clamp(14px, 3vw, 20px); margin: 20px 0; }
+    .example-brief h3 { margin-top: 0; }
+    .file-link { display: inline-block; padding: 8px 14px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .planned-lessons { margin-top: 28px; }
+    .planned-lessons ol { padding-left: 1.5em; }
+    .planned-lessons h3 { margin: 0; font-size: 1.1rem; }
+    .planned-lessons p { margin: 6px 0 14px; }
+    footer { text-align: center; padding: 0 24px 32px; }
+    @media (max-width: 800px) {
+      .module-layout { grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 16px 12px 32px; }
+      .lesson-nav { position: static; max-height: none; overflow: visible; }
+    }
+    @container (max-width: 560px) {
+      .routing-branches { grid-template-columns: minmax(0, 1fr); }
+      .routing-branches::before, .routing-branches > li > .flow-arrow { display: none; }
+    }
+  </style>
+  <link rel="stylesheet" href="../assets/course-theme.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <a class="back" href="../AI_Engineering_Course_Map_2026_07_29.html">← Course map</a>
+      <div class="eyebrow">Module 04</div>
+      <h1>Agentic Systems</h1>
+      <p class="lead">Compose agents, workflows, tools and state into applications with explicit coordination and authority boundaries.</p>
+    </div>
+  </header>
+
+  <div class="module-layout">
+    <nav class="sidebar lesson-nav" id="lessons" aria-labelledby="lesson-nav-title">
+      <h2 id="lesson-nav-title">Lessons</h2>
+      <ol>
+        <li>
+          <a href="#lesson-1">From an Agent to an Agentic System</a>
+          <ul>
+            <li><a href="#lesson-1-example">Notebook example</a></li>
+            <li><a href="#lesson-1-exercises">Checkpoint</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="#lesson-2">Chaining, Routing and Parallel Execution</a>
+          <ul>
+            <li><a href="#lesson-2-example">Notebook example</a></li>
+            <li><a href="#lesson-2-exercises">Checkpoint</a></li>
+          </ul>
+        </li>
+      </ol>
+      <h2>Planned lessons</h2>
+      <ol start="3">
+        <li><a href="#lesson-3">Orchestrator–Worker Systems</a></li>
+        <li><a href="#lesson-4">Agent Handoffs and Shared State</a></li>
+        <li><a href="#lesson-5">Evaluation and Refinement Loops</a></li>
+        <li><a href="#lesson-6">Reliability, Permissions and Observability</a></li>
+        <li><a href="#lesson-7">Build a Small System in Python</a></li>
+        <li><a href="#lesson-8">Compare with LangGraph</a></li>
+      </ol>
+    </nav>
+
+    <main>
+      <section class="card objective">
+        <h2>From an agent loop to application architecture</h2>
+        <p>Module 03 covered the individual agent. This module examines who assigns work, what context each component receives, how results are merged, and who may execute actions. Start with explicit Python to understand the mechanism before introducing frameworks.</p>
+        <p><a href="../module-03-ai-agents/index.html">Review Module 03</a></p>
+      </section>
+
+      <article class="lesson" id="lesson-1" aria-labelledby="lesson-1-title">
+        <header>
+          <h2 id="lesson-1-title">Lesson 1 — From an Agent to an Agentic System</h2>
+          <p>Identify what the agent decides and what the application controls.</p>
+        </header>
+
+        <h3 id="control-patterns">Who chooses the next step?</h3>
+          <table class="table lesson-table architecture-table" aria-labelledby="control-patterns">
+            <thead><tr><th scope="col">Pattern</th><th scope="col">Who chooses?</th><th scope="col">Example</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Workflow</th><td>Code defines each step and branch.</td><td>Run research, writing and review in a fixed sequence.</td></tr>
+              <tr><th scope="row">Agent</th><td>The model proposes the next action from observations.</td><td>Choose the next check based on what the previous check found.</td></tr>
+              <tr><th scope="row">Hybrid</th><td>Code controls the workflow around a bounded agent.</td><td>Let an agent investigate, then send its recommendation for approval.</td></tr>
+            </tbody>
+          </table>
+
+        <h3>Assign responsibilities before splitting agents</h3>
+        <p>Researchers, writers and verifiers are roles. One agent can cover several roles, and a verifier can be a deterministic check. Give a role its own agent when it benefits from independent work, separate context or different permissions. Each extra agent adds coordination and failure modes.</p>
+        <p>The host owns tool access, evidence, budgets and side effects. Approval belongs at the point where a recommendation would become a change.</p>
+        <figure class="lesson-figure">
+          <div class="diagram">
+            <div class="flow-start flow-node">Agent proposes a change</div>
+            <span class="flow-arrow" aria-hidden="true">↓</span>
+            <div class="flow-start flow-node flow-decision">Does current approval cover this exact proposal?</div>
+            <span class="flow-arrow" aria-hidden="true">↓</span>
+            <ul class="flow-branches" role="list">
+              <li>
+                <span class="flow-arrow" aria-hidden="true">↓</span>
+                <div class="flow-node"><strong>Yes</strong><br>Host revalidates, then executes if checks pass.</div>
+              </li>
+              <li>
+                <span class="flow-arrow" aria-hidden="true">↓</span>
+                <div class="flow-node"><strong>No</strong><br>Host waits for approval or stops on denial.</div>
+              </li>
+            </ul>
+          </div>
+          <figcaption>A revised proposal returns to the approval gate because approval covers the exact change.</figcaption>
+        </figure>
+
+        <section class="example-brief" id="lesson-1-example">
+          <h3>Notebook example · Investigate a deployment failure</h3>
+          <p>An API returns 502 after a deployment. Use synthetic observations and scripted proposals to trace a bounded investigation, then see how the host handles a dry-run patch before approval, after approval, and after a proposal changes.</p>
+          <div class="actions">
+            <a class="file-link" href="https://github.com/bmotevalli/ai-engineering-for-real-world/blob/main/contents/playgrounds/04-agentic-systems/from-agent-to-system/lesson-01-from-agent-to-system.ipynb">Open Lesson 1 notebook</a>
+            <a class="file-link secondary" href="https://github.com/bmotevalli/ai-engineering-for-real-world/raw/refs/heads/main/contents/playgrounds/04-agentic-systems/from-agent-to-system/lesson-01-from-agent-to-system.ipynb">Download .ipynb</a>
+          </div>
+        </section>
+
+        <p id="lesson-1-exercises"><strong>Checkpoint.</strong> In the deployment investigation, who chooses which signal to inspect next, who checks that the tool is allowed, and what happens if the proposed patch changes after approval?</p>
+        <a href="#lesson-2">Next · Chaining, Routing and Parallel Execution →</a>
+      </article>
+
+      <article class="lesson" id="lesson-2" aria-labelledby="lesson-2-title">
+        <header>
+          <h2 id="lesson-2-title">Lesson 2 — Chaining, Routing and Parallel Execution</h2>
+          <p>Combine three workflow patterns when the application can define the work in advance.</p>
+        </header>
+
+        <h3>Choose the pattern based on dependencies</h3>
+        <figure class="lesson-figure">
+          <div class="diagram">
+            <div class="flow-start flow-node"><strong>Chain</strong> · Normalise the raw alert into an incident record</div>
+            <span class="flow-arrow" aria-hidden="true">↓</span>
+            <div class="flow-start flow-node flow-decision">Assign severity, then route by HTTP status</div>
+            <span class="flow-arrow" aria-hidden="true">↓</span>
+            <ul class="flow-branches routing-branches" role="list">
+              <li>
+                <span class="flow-arrow" aria-hidden="true">↓</span>
+                <div class="flow-node">
+                  <strong>502, 503, 504 · Gateway</strong><br>Read concurrently
+                  <ul class="parallel-checks" role="list"><li>Endpoints</li><li>Pod health</li></ul>
+                  <span class="flow-arrow" aria-hidden="true">↓</span>Join evidence
+                </div>
+              </li>
+              <li>
+                <span class="flow-arrow" aria-hidden="true">↓</span>
+                <div class="flow-node">
+                  <strong>Other 5xx · Application</strong><br>Read concurrently
+                  <ul class="parallel-checks" role="list"><li>App logs</li><li>Recent deploy</li></ul>
+                  <span class="flow-arrow" aria-hidden="true">↓</span>Join evidence
+                </div>
+              </li>
+              <li>
+                <span class="flow-arrow" aria-hidden="true">↓</span>
+                <div class="flow-node"><strong>Other status codes</strong><br>Send to manual triage.</div>
+              </li>
+            </ul>
+          </div>
+          <figcaption>Chain stages that need an earlier result, route to one checklist, then run independent checks together.</figcaption>
+        </figure>
+        <p>Severity uses the parsed status and validated environment. The route selects a checklist for evidence gathering. If the endpoint check needs a namespace returned by the pod check, add that dependency and run the checks in sequence.</p>
+
+        <h3>Why overlap independent reads?</h3>
+        <figure class="lesson-figure">
+          <div class="diagram">
+            <div class="timing-axis" aria-hidden="true"><span>0</span><span>20</span><span>40</span><span>60 ms</span></div>
+            <p class="timing-label"><strong>Sequential · about 60 ms</strong></p>
+            <div class="timing-track timing-serial"><span class="timing-endpoint">Endpoints · 40 ms</span><span class="timing-pod">Pods · 20 ms</span></div>
+            <p class="timing-label"><strong>Concurrent · about 40 ms</strong></p>
+            <div class="timing-track"><span class="timing-endpoint">Endpoints · 40 ms</span></div>
+            <div class="timing-track"><span class="timing-pod">Pods · 20 ms</span></div>
+          </div>
+          <figcaption>Illustrative timings from the notebook fixtures. With a shared start, the longer read sets the join time, plus overhead.</figcaption>
+        </figure>
+
+        <h3 id="join-outcomes">Define what the join can conclude</h3>
+          <table class="table lesson-table" aria-labelledby="join-outcomes">
+            <thead><tr><th scope="col">Evidence received</th><th scope="col">Workflow outcome</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Both required reads succeed</th><td>Ready for review with both observations.</td></tr>
+              <tr><th scope="row">One required read fails</th><td>Insufficient evidence. Keep the observation that arrived and name the missing source.</td></tr>
+              <tr><th scope="row">Both required reads fail</th><td>Insufficient evidence. Report both failures.</td></tr>
+            </tbody>
+          </table>
+        <p>Set per-read timeouts and cap total concurrency to control how much work each source handles.</p>
+
+        <section class="example-brief" id="lesson-2-example">
+          <h3>Notebook example · Build fixed incident triage</h3>
+          <p>Reuse the 502 alert from Lesson 1. In plain Python, compare three routes, run the evidence checks in a two-thread pool, and observe the report when both sources succeed, one is unavailable or the read deadline expires.</p>
+          <div class="actions">
+            <a class="file-link" href="https://github.com/bmotevalli/ai-engineering-for-real-world/blob/main/contents/playgrounds/04-agentic-systems/chaining-routing-parallel-execution/lesson-02-chaining-routing-parallel-execution.ipynb">Open Lesson 2 notebook</a>
+            <a class="file-link secondary" href="https://github.com/bmotevalli/ai-engineering-for-real-world/raw/refs/heads/main/contents/playgrounds/04-agentic-systems/chaining-routing-parallel-execution/lesson-02-chaining-routing-parallel-execution.ipynb">Download .ipynb</a>
+          </div>
+        </section>
+
+        <p id="lesson-2-exercises"><strong>Checkpoint.</strong> Which stages need to wait for earlier results, and what can the workflow report when only one required check succeeds?</p>
+      </article>
+
+      <section class="card planned-lessons" aria-labelledby="roadmap-title">
+        <h2 id="roadmap-title">Planned lessons</h2>
+        <p>Later experiments will cover parallel research, bounded critic loops and coordination failures. The <a href="../AI_Engineering_Course_Map_2026_07_29.html">course map</a> lists project directions for research teams, software delivery and meeting assistants.</p>
+        <ol start="3">
+        <li id="lesson-3">
+          <h3>Orchestrator–Worker Systems</h3>
+          <p>Decompose tasks dynamically; give workers bounded contracts, permissions and budgets.</p>
+        </li>
+        <li id="lesson-4">
+          <h3>Agent Handoffs and Shared State</h3>
+          <p>Define ownership, task envelopes, local context, shared evidence and conflict handling.</p>
+        </li>
+        <li id="lesson-5">
+          <h3>Evaluation and Refinement Loops</h3>
+          <p>Separate critic feedback from verification; measure improvement and cap revisions.</p>
+        </li>
+        <li id="lesson-6">
+          <h3>Reliability, Permissions and Observability</h3>
+          <p>Track global budgets, partial failures, audit events, approvals and termination across components.</p>
+        </li>
+        <li id="lesson-7">
+          <h3>Build a Small System in Python</h3>
+          <p>Integrate planning, evidence gathering, writing and verification with explicit host control.</p>
+        </li>
+        <li id="lesson-8">
+          <h3>Compare with LangGraph</h3>
+          <p>Map the working Python system to graph orchestration and assess what the framework changes.</p>
+        </li>
+        </ol>
+      </section>
+    </main>
+  </div>
+
+  <footer>AI Engineering · Module 04 · Agentic Systems</footer>
+</body>
+</html>
