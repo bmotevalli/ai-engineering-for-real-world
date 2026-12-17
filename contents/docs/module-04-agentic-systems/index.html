@@ -186,10 +186,16 @@
             <li><a href="#lesson-5-exercises">Checkpoint</a></li>
           </ul>
         </li>
+        <li>
+          <a href="#lesson-6">Reliability, Permissions and Observability</a>
+          <ul>
+            <li><a href="#lesson-6-example">Notebook example</a></li>
+            <li><a href="#lesson-6-exercises">Checkpoint</a></li>
+          </ul>
+        </li>
       </ol>
       <h2>Planned lessons</h2>
-      <ol start="6">
-        <li><a href="#lesson-6">Reliability, Permissions and Observability</a></li>
+      <ol start="7">
         <li><a href="#lesson-7">Build a Small System in Python</a></li>
         <li><a href="#lesson-8">Compare with LangGraph</a></li>
       </ol>
@@ -493,16 +499,70 @@
         </section>
 
         <p id="lesson-5-exercises"><strong>Checkpoint.</strong> Why can the host accept a report that leaves the selector unresolved? What evidence would show that the loop improves reports enough to justify the extra calls?</p>
+        <a href="#lesson-6">Next · Reliability, Permissions and Observability →</a>
+      </article>
+
+      <article class="lesson" id="lesson-6" aria-labelledby="lesson-6-title">
+        <header>
+          <h2 id="lesson-6-title">Lesson 6 — Reliability, Permissions and Observability</h2>
+          <p>Make every external action accountable to the same run budget, permission policy and trace.</p>
+        </header>
+
+        <h3>Enforce limits at the execution boundary</h3>
+        <p>The Lesson 5 report asks the responder to refresh the service selector. A worker may also need pod labels to explain the 502s. Each call can succeed, time out or be denied independently. The host needs to preserve the evidence it received, report what is missing and explain why it stopped.</p>
+        <p>Give the run one deadline and one shared call budget. Check the remaining time and reserve a call before execution. Pass the smaller of the remaining time and the operation’s timeout to the client. In concurrent code, make reservation atomic so two workers cannot both spend the last call. Count dispatched attempts, including failures and retries.</p>
+
+        <figure class="lesson-figure">
+          <div class="diagram">
+            <div class="flow-start flow-node"><strong>Proposed action</strong><br>Host supplies the caller identity and run scope.</div>
+            <span class="flow-arrow" aria-hidden="true">↓</span>
+            <div class="flow-start flow-node flow-decision">Check the role, target and action before reserving execution budget.</div>
+            <span class="flow-arrow" aria-hidden="true">↓</span>
+            <ul class="flow-branches routing-branches" role="list">
+              <li>
+                <span class="flow-arrow" aria-hidden="true">↓</span>
+                <div class="flow-node"><strong>Denied</strong><br>Record the reason and skip dispatch.</div>
+              </li>
+              <li>
+                <span class="flow-arrow" aria-hidden="true">↓</span>
+                <div class="flow-node"><strong>Approval required</strong><br>Save the exact proposal and return a waiting outcome.</div>
+              </li>
+              <li>
+                <span class="flow-arrow" aria-hidden="true">↓</span>
+                <div class="flow-node"><strong>Read permitted</strong><br>Reserve a call and execute with a timeout, or stop if the budget is spent.</div>
+              </li>
+            </ul>
+          </div>
+          <figcaption>Record the decision even when no call is dispatched. A timeout and a budget stop explain different gaps in the evidence.</figcaption>
+        </figure>
+
+        <h3 id="run-records">Keep the result, trace and approval record useful</h3>
+        <table class="table lesson-table architecture-table" aria-labelledby="run-records">
+          <thead><tr><th scope="col">Record</th><th scope="col">What to keep</th><th scope="col">What it explains</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Run result</th><td>Available evidence, missing checks and the stop reason.</td><td>Whether the next responder can use the result or needs to gather more evidence.</td></tr>
+            <tr><th scope="row">Trace</th><td>Run and operation IDs, policy decision, duration, outcome and remaining budget.</td><td>Which component failed and whether latency came from a slow read or extra attempts.</td></tr>
+            <tr><th scope="row">Approval record</th><td>Exact proposal, resource revision, approver identity, decision and expiry.</td><td>Who authorised the change and which proposal it covered.</td></tr>
+          </tbody>
+        </table>
+        <p>Sample traces where appropriate and keep credentials and raw tool payloads out of telemetry. Persist required approval records independently of sampling. On resume, recheck scope, expiry and resource revision before any side effect. A client timeout leaves the outcome of a write uncertain, so establish idempotency or reconcile its status before retrying.</p>
+
+        <section class="example-brief" id="lesson-6-example">
+          <h3>Notebook example · Trace a degraded 502 investigation</h3>
+          <p>Use a simulated clock and local fixtures to compare successful reads, a timeout, call budget exhaustion and a run deadline. Inspect the trace for a denied action and a change proposal waiting for approval.</p>
+          <div class="actions">
+            <a class="file-link" href="https://github.com/bmotevalli/ai-engineering-for-real-world/blob/main/contents/playgrounds/04-agentic-systems/reliability-permissions-observability/lesson-06-reliability-permissions-observability.ipynb">Open Lesson 6 notebook</a>
+            <a class="file-link secondary" href="https://github.com/bmotevalli/ai-engineering-for-real-world/raw/refs/heads/main/contents/playgrounds/04-agentic-systems/reliability-permissions-observability/lesson-06-reliability-permissions-observability.ipynb">Download .ipynb</a>
+          </div>
+        </section>
+
+        <p id="lesson-6-exercises"><strong>Checkpoint.</strong> The selector read succeeded and the pod read timed out. What should the caller receive, what should the trace record and which conditions must hold before another read can run?</p>
       </article>
 
       <section class="card planned-lessons" aria-labelledby="roadmap-title">
         <h2 id="roadmap-title">Planned lessons</h2>
         <p>The <a href="../AI_Engineering_Course_Map_2026_07_29.html">course map</a> lists project directions for research teams, software delivery and meeting assistants.</p>
-        <ol start="6">
-        <li id="lesson-6">
-          <h3>Reliability, Permissions and Observability</h3>
-          <p>Track global budgets, partial failures, audit events, approvals and termination across components.</p>
-        </li>
+        <ol start="7">
         <li id="lesson-7">
           <h3>Build a Small System in Python</h3>
           <p>Integrate planning, evidence gathering, writing and verification with explicit host control.</p>

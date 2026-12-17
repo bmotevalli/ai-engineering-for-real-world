@@ -234,12 +234,16 @@ feedback can guide a rewrite. Deterministic checks and a host-owned revision
 budget govern acceptance and termination. The offline notebook compares a
 single draft with bounded refinement and shows what happens when revisions fail.
 
+Lesson 6 applies shared call and time limits at dispatch. It preserves partial
+evidence and records why an action succeeded, timed out, was denied or paused
+for approval. The offline notebook uses a simulated clock and scripted reads.
+
 ## Course progress
 
 - Current module: Module 04 — Agentic Systems (user requested the transition).
-- Current lesson: Lesson 5 — Evaluation and Refinement Loops. The lesson and notebook are available. Learner exercise completion is unconfirmed.
+- Current lesson: Lesson 6 — Reliability, Permissions and Observability. The lesson and notebook are available. Learner exercise completion is unconfirmed.
 - Previous module: Module 03 material covers Lessons 1–11; retain its first-principles implementation and LangGraph comparison as references. The transition does not assert every prior exercise was completed.
-- Next: After the Lesson 5 notebook and checkpoint, develop Lesson 6 — Reliability, Permissions and Observability.
+- Next: After the Lesson 6 notebook and checkpoint, develop Lesson 7 — Build a Small System in Python.
 
 Keep this section small and update it when a lesson is genuinely completed. It is a continuity marker, not a project-management system.
 
