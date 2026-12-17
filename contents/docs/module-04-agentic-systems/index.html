@@ -179,10 +179,16 @@
             <li><a href="#lesson-4-exercises">Checkpoint</a></li>
           </ul>
         </li>
+        <li>
+          <a href="#lesson-5">Evaluation and Refinement Loops</a>
+          <ul>
+            <li><a href="#lesson-5-example">Notebook example</a></li>
+            <li><a href="#lesson-5-exercises">Checkpoint</a></li>
+          </ul>
+        </li>
       </ol>
       <h2>Planned lessons</h2>
-      <ol start="5">
-        <li><a href="#lesson-5">Evaluation and Refinement Loops</a></li>
+      <ol start="6">
         <li><a href="#lesson-6">Reliability, Permissions and Observability</a></li>
         <li><a href="#lesson-7">Build a Small System in Python</a></li>
         <li><a href="#lesson-8">Compare with LangGraph</a></li>
@@ -429,16 +435,70 @@
         </section>
 
         <p id="lesson-4-exercises"><strong>Checkpoint.</strong> Who owns the incident before and after a successful handoff? What should the reviewer do if two referenced observations disagree?</p>
+        <a href="#lesson-5">Next · Evaluation and Refinement Loops →</a>
+      </article>
+
+      <article class="lesson" id="lesson-5" aria-labelledby="lesson-5-title">
+        <header>
+          <h2 id="lesson-5-title">Lesson 5 — Evaluation and Refinement Loops</h2>
+          <p>Use review feedback to improve a draft, and give the host explicit criteria for accepting it or stopping.</p>
+        </header>
+
+        <h3>Decide what a good result must do</h3>
+        <p>Lesson 4 handed the reviewer two conflicting observations about the service selector. The review can succeed while the incident is still unresolved. A usable report quotes both readings with their evidence IDs, marks the selector as unresolved and requests a fresh read from the authoritative source.</p>
+        <p>A refinement loop is useful when the same task can produce drafts of different quality and a failed check gives the writer something specific to fix. A prose critic can flag unclear explanations. A verifier checks claims against the evidence and returns concrete failures the host can act on.</p>
+
+        <figure class="lesson-figure">
+          <div class="diagram">
+            <div class="flow-start flow-node"><strong>Draft</strong><br>Write a report from the evidence snapshot.</div>
+            <span class="flow-arrow" aria-hidden="true">↓</span>
+            <div class="flow-start flow-node flow-decision">Host verifies the draft against the acceptance criteria.</div>
+            <span class="flow-arrow" aria-hidden="true">↓</span>
+            <ul class="flow-branches routing-branches" role="list">
+              <li>
+                <span class="flow-arrow" aria-hidden="true">↓</span>
+                <div class="flow-node"><strong>Checks pass</strong><br>Accept the report.</div>
+              </li>
+              <li>
+                <span class="flow-arrow" aria-hidden="true">↓</span>
+                <div class="flow-node"><strong>Checks fail · budget remains</strong><br>Send failed checks and any critic feedback to the writer. Verify the revised draft.</div>
+              </li>
+              <li>
+                <span class="flow-arrow" aria-hidden="true">↓</span>
+                <div class="flow-node"><strong>Checks fail · budget spent</strong><br>Return unresolved with the failed checks.</div>
+              </li>
+            </ul>
+          </div>
+          <figcaption>Use the same evidence snapshot and acceptance criteria on each pass. A longer investigation would obtain fresh evidence through its own scoped action.</figcaption>
+        </figure>
+
+        <h3 id="refinement-criteria">Give feedback and verification distinct jobs</h3>
+        <table class="table lesson-table architecture-table" aria-labelledby="refinement-criteria">
+          <thead><tr><th scope="col">Component</th><th scope="col">What it checks</th><th scope="col">How the host uses it</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Critic</th><td>Is the summary clear enough for the next responder?</td><td>Optional advice for a rewrite. A favourable review can coexist with factual errors.</td></tr>
+            <tr><th scope="row">Verifier</th><td>Do the cited values match the source records? Does the report retain the unresolved status and request the required check?</td><td>Every required check must pass before the host accepts the report.</td></tr>
+            <tr><th scope="row">Offline evaluation</th><td>Across representative incidents, how often do accepted reports satisfy the expected outcome, and what do revisions cost?</td><td>Compare a single draft with the bounded loop on the same cases.</td></tr>
+          </tbody>
+        </table>
+        <p>Track the acceptance results and failed checks per attempt. In production, compare first-pass and final results on held-out cases and track added calls, latency and cost. Use reviewed examples to calibrate subjective model judgments. Structured field checks cover only the fields they inspect, so render verified facts directly or check any free-text claims separately.</p>
+
+        <section class="example-brief" id="lesson-5-example">
+          <h3>Notebook example · Refine the 502 triage report</h3>
+          <p>Run a plain-Python simulation with the two selector readings from Lesson 4. Compare a single draft and a revised draft using the same checks. Then see what the host returns when an unchanged draft uses up the revision budget.</p>
+          <div class="actions">
+            <a class="file-link" href="https://github.com/bmotevalli/ai-engineering-for-real-world/blob/main/contents/playgrounds/04-agentic-systems/evaluation-and-refinement/lesson-05-evaluation-and-refinement.ipynb">Open Lesson 5 notebook</a>
+            <a class="file-link secondary" href="https://github.com/bmotevalli/ai-engineering-for-real-world/raw/refs/heads/main/contents/playgrounds/04-agentic-systems/evaluation-and-refinement/lesson-05-evaluation-and-refinement.ipynb">Download .ipynb</a>
+          </div>
+        </section>
+
+        <p id="lesson-5-exercises"><strong>Checkpoint.</strong> Why can the host accept a report that leaves the selector unresolved? What evidence would show that the loop improves reports enough to justify the extra calls?</p>
       </article>
 
       <section class="card planned-lessons" aria-labelledby="roadmap-title">
         <h2 id="roadmap-title">Planned lessons</h2>
-        <p>Later experiments will cover parallel research, bounded critic loops and coordination failures. The <a href="../AI_Engineering_Course_Map_2026_07_29.html">course map</a> lists project directions for research teams, software delivery and meeting assistants.</p>
-        <ol start="5">
-        <li id="lesson-5">
-          <h3>Evaluation and Refinement Loops</h3>
-          <p>Separate critic feedback from verification; measure improvement and cap revisions.</p>
-        </li>
+        <p>The <a href="../AI_Engineering_Course_Map_2026_07_29.html">course map</a> lists project directions for research teams, software delivery and meeting assistants.</p>
+        <ol start="6">
         <li id="lesson-6">
           <h3>Reliability, Permissions and Observability</h3>
           <p>Track global budgets, partial failures, audit events, approvals and termination across components.</p>

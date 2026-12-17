@@ -229,12 +229,17 @@ handoff. The envelope carries an objective, evidence references and the expected
 revision. Keep local notes scoped and shared evidence attributable. Reject stale
 proposals and preserve disagreements for review.
 
+Lesson 5 evaluates a triage report against a fixed evidence snapshot. Critic
+feedback can guide a rewrite. Deterministic checks and a host-owned revision
+budget govern acceptance and termination. The offline notebook compares a
+single draft with bounded refinement and shows what happens when revisions fail.
+
 ## Course progress
 
 - Current module: Module 04 — Agentic Systems (user requested the transition).
-- Current lesson: Lesson 4 — Agent Handoffs and Shared State. The lesson and notebook are available. Learner exercise completion is unconfirmed.
+- Current lesson: Lesson 5 — Evaluation and Refinement Loops. The lesson and notebook are available. Learner exercise completion is unconfirmed.
 - Previous module: Module 03 material covers Lessons 1–11; retain its first-principles implementation and LangGraph comparison as references. The transition does not assert every prior exercise was completed.
-- Next: After the Lesson 4 notebook and checkpoint, develop Lesson 5 — Evaluation and Refinement Loops.
+- Next: After the Lesson 5 notebook and checkpoint, develop Lesson 6 — Reliability, Permissions and Observability.
 
 Keep this section small and update it when a lesson is genuinely completed. It is a continuity marker, not a project-management system.
 
