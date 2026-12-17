@@ -172,10 +172,16 @@
             <li><a href="#lesson-3-exercises">Checkpoint</a></li>
           </ul>
         </li>
+        <li>
+          <a href="#lesson-4">Agent Handoffs and Shared State</a>
+          <ul>
+            <li><a href="#lesson-4-example">Notebook example</a></li>
+            <li><a href="#lesson-4-exercises">Checkpoint</a></li>
+          </ul>
+        </li>
       </ol>
       <h2>Planned lessons</h2>
-      <ol start="4">
-        <li><a href="#lesson-4">Agent Handoffs and Shared State</a></li>
+      <ol start="5">
         <li><a href="#lesson-5">Evaluation and Refinement Loops</a></li>
         <li><a href="#lesson-6">Reliability, Permissions and Observability</a></li>
         <li><a href="#lesson-7">Build a Small System in Python</a></li>
@@ -371,16 +377,64 @@
         </section>
 
         <p id="lesson-3-exercises"><strong>Checkpoint.</strong> Why can two 502 incidents produce different plans? What should the host do if one task exceeds its scope, or if a valid task returns no evidence?</p>
+        <a href="#lesson-4">Next · Agent Handoffs and Shared State →</a>
+      </article>
+
+      <article class="lesson" id="lesson-4" aria-labelledby="lesson-4-title">
+        <header>
+          <h2 id="lesson-4-title">Lesson 4 — Agent Handoffs and Shared State</h2>
+          <p>Transfer responsibility for the next step with enough context for the receiving role to act.</p>
+        </header>
+
+        <h3>Make the handoff a host-owned state transition</h3>
+        <p>In Lesson 3, the orchestrator delegates checks and continues to own the incident. In a handoff, the investigator asks the reviewer to take over the next step. The reviewer receives a specific objective and keeps the permissions assigned to the reviewer role.</p>
+        <figure class="lesson-figure">
+          <div class="diagram">
+            <div class="flow-start flow-node"><strong>Investigator</strong> · Propose a transfer with an objective, evidence IDs and the expected incident revision.</div>
+            <span class="flow-arrow" aria-hidden="true">↓</span>
+            <div class="flow-start flow-node flow-decision">Host checks the current owner, allowed transition, evidence scope and revision.</div>
+            <span class="flow-arrow" aria-hidden="true">↓</span>
+            <ul class="flow-branches" role="list">
+              <li>
+                <span class="flow-arrow" aria-hidden="true">↓</span>
+                <div class="flow-node"><strong>Accepted</strong><br>Update the owner and revision. Give the reviewer the objective and referenced evidence.</div>
+              </li>
+              <li>
+                <span class="flow-arrow" aria-hidden="true">↓</span>
+                <div class="flow-node"><strong>Rejected</strong><br>The investigator keeps ownership. For a stale proposal, reread the incident before choosing what to pass.</div>
+              </li>
+            </ul>
+          </div>
+          <figcaption>In a concurrent system, the revision check and ownership update belong in one transaction. This prevents two requests based on the same revision from both succeeding.</figcaption>
+        </figure>
+
+        <h3 id="handoff-state-ownership">What state should each role receive?</h3>
+        <table class="table lesson-table architecture-table" aria-labelledby="handoff-state-ownership">
+          <thead><tr><th scope="col">State</th><th scope="col">Who owns it?</th><th scope="col">How it is used</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Local working context</th><td>The role doing the work.</td><td>Keep drafts and tentative hypotheses local. Submit findings with their sources when they are useful to the next role.</td></tr>
+            <tr><th scope="row">Handoff envelope</th><td>The sender proposes it. The host validates it.</td><td>Pass the incident ID, sender and recipient, objective, selected evidence IDs and expected revision.</td></tr>
+            <tr><th scope="row">Shared incident record</th><td>The application controls updates.</td><td>Track the active owner, revision and evidence with provenance. Project the evidence the recipient needs.</td></tr>
+          </tbody>
+        </table>
+        <p>When two sources report different values for the service selector, keep both observations with their sources. The reviewer can request a fresh check before making a recommendation. Picking the most recent write would conceal the disagreement.</p>
+
+        <section class="example-brief" id="lesson-4-example">
+          <h3>Notebook example · Hand the 502 investigation to a reviewer</h3>
+          <p>Use plain Python to submit a handoff, reject it when new evidence changes the incident revision, then rebuild it with both selector readings. Inspect the reviewer’s scoped context and see how it reports conflicting evidence.</p>
+          <div class="actions">
+            <a class="file-link" href="https://github.com/bmotevalli/ai-engineering-for-real-world/blob/main/contents/playgrounds/04-agentic-systems/handoffs-and-shared-state/lesson-04-handoffs-and-shared-state.ipynb">Open Lesson 4 notebook</a>
+            <a class="file-link secondary" href="https://github.com/bmotevalli/ai-engineering-for-real-world/raw/refs/heads/main/contents/playgrounds/04-agentic-systems/handoffs-and-shared-state/lesson-04-handoffs-and-shared-state.ipynb">Download .ipynb</a>
+          </div>
+        </section>
+
+        <p id="lesson-4-exercises"><strong>Checkpoint.</strong> Who owns the incident before and after a successful handoff? What should the reviewer do if two referenced observations disagree?</p>
       </article>
 
       <section class="card planned-lessons" aria-labelledby="roadmap-title">
         <h2 id="roadmap-title">Planned lessons</h2>
         <p>Later experiments will cover parallel research, bounded critic loops and coordination failures. The <a href="../AI_Engineering_Course_Map_2026_07_29.html">course map</a> lists project directions for research teams, software delivery and meeting assistants.</p>
-        <ol start="4">
-        <li id="lesson-4">
-          <h3>Agent Handoffs and Shared State</h3>
-          <p>Define ownership, task envelopes, local context, shared evidence and conflict handling.</p>
-        </li>
+        <ol start="5">
         <li id="lesson-5">
           <h3>Evaluation and Refinement Loops</h3>
           <p>Separate critic feedback from verification; measure improvement and cap revisions.</p>
