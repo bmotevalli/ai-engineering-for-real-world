@@ -12,7 +12,7 @@ A practical, Python-first learning workspace and living course for modern AI eng
 
 ## Current progress
 
-The authoritative progress record is the `Course progress` section of [AGENTS.md](AGENTS.md). Module 04 — Agentic Systems is active. Lessons 1–6 teach the core concepts on the module page and link to runnable offline notebooks. The current lesson is [Reliability, Permissions and Observability](docs/module-04-agentic-systems/index.html#lesson-6).
+The authoritative progress record is the `Course progress` section of [AGENTS.md](AGENTS.md). Module 04 — Agentic Systems is active. Lessons 1–7 teach the core concepts on the module page and link to runnable offline notebooks. The current lesson is [Build a Small System in Python](docs/module-04-agentic-systems/index.html#lesson-7).
 
 Course documentation evolves incrementally as lessons, experiments, and projects produce durable learning value. Code folders will be introduced when their first useful exercise or project is added rather than as empty scaffolding.
 

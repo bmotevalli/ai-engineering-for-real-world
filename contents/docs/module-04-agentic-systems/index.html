@@ -193,10 +193,16 @@
             <li><a href="#lesson-6-exercises">Checkpoint</a></li>
           </ul>
         </li>
+        <li>
+          <a href="#lesson-7">Build a Small System in Python</a>
+          <ul>
+            <li><a href="#lesson-7-example">Notebook example</a></li>
+            <li><a href="#lesson-7-exercises">Checkpoint</a></li>
+          </ul>
+        </li>
       </ol>
       <h2>Planned lessons</h2>
-      <ol start="7">
-        <li><a href="#lesson-7">Build a Small System in Python</a></li>
+      <ol start="8">
         <li><a href="#lesson-8">Compare with LangGraph</a></li>
       </ol>
     </nav>
@@ -557,16 +563,66 @@
         </section>
 
         <p id="lesson-6-exercises"><strong>Checkpoint.</strong> The selector read succeeded and the pod read timed out. What should the caller receive, what should the trace record and which conditions must hold before another read can run?</p>
+        <a href="#lesson-7">Next · Build a Small System in Python →</a>
+      </article>
+
+      <article class="lesson" id="lesson-7" aria-labelledby="lesson-7-title">
+        <header>
+          <h2 id="lesson-7-title">Lesson 7 — Build a Small System in Python</h2>
+          <p>Compose a planner, scoped reads, a reviewer and an approval boundary into one inspectable run.</p>
+        </header>
+
+        <h3>Make the workflow explicit before adding a framework</h3>
+        <p>A 502 alert always needs an endpoint check in this exercise. A recent rollout adds reads for the service selector and pod labels. The planner proposes those reads, the host validates the whole plan before dispatch, and the reviewer receives the joined observations at a specific incident revision. A timed-out or skipped check stays visible in that snapshot.</p>
+        <p>The Python workflow uses a rule-based planner and a scripted writer. That makes it possible to test the host by changing one collaborator at a time. The verifier checks which observations the draft cites, which checks are missing and whether the evidence supports its finding.</p>
+
+        <figure class="lesson-figure">
+          <div class="diagram">
+            <div class="flow-start flow-node"><strong>Plan and validate</strong><br>Authorise the required reads for this incident before dispatch.</div>
+            <span class="flow-arrow" aria-hidden="true">↓</span>
+            <div class="flow-start flow-node"><strong>Gather and hand off</strong><br>Collect scoped evidence within the call budget and pass the snapshot to the reviewer.</div>
+            <span class="flow-arrow" aria-hidden="true">↓</span>
+            <div class="flow-start flow-node flow-decision">Draft and verify. Send failed checks back to the writer while the revision budget allows.</div>
+            <span class="flow-arrow" aria-hidden="true">↓</span>
+            <ul class="flow-branches routing-branches" role="list">
+              <li>
+                <span class="flow-arrow" aria-hidden="true">↓</span>
+                <div class="flow-node"><strong>Verification fails</strong><br>Stop when the revision budget is spent.</div>
+              </li>
+              <li>
+                <span class="flow-arrow" aria-hidden="true">↓</span>
+                <div class="flow-node"><strong>Report passes</strong><br>Return the result, including any missing checks.</div>
+              </li>
+              <li>
+                <span class="flow-arrow" aria-hidden="true">↓</span>
+                <div class="flow-node"><strong>Change is warranted</strong><br>Return the exact selector proposal for approval.</div>
+              </li>
+            </ul>
+          </div>
+          <figcaption>A partial report can pass verification by accurately describing the gaps. A proposal requires a verified report and enough evidence for the host’s change rule.</figcaption>
+        </figure>
+
+        <h3>Make outcomes useful to the caller</h3>
+        <p>For this fixture, zero endpoints and a mismatch between the selector and pod labels justify proposing a selector change. The host builds the pending proposal from the verified readings and records the incident revision. The run ends at that boundary. A later executor would need to authenticate the approval, recheck the incident and live resource, and apply the change with the relevant preconditions.</p>
+        <p>Compare the returned status, evidence snapshot and stage trace across runs. A rejected plan has no dispatched reads. An available but incomplete snapshot can produce a verified partial report. A stalled writer leaves the caller with failed checks to investigate. These are the behaviours to preserve when mapping the workflow to LangGraph in Lesson 8.</p>
+
+        <section class="example-brief" id="lesson-7-example">
+          <h3>Notebook example · Run the 502 triage system end to end</h3>
+          <p>Inspect the plan and run the Python workflow against local fixtures. Follow a selector mismatch to the approval boundary, then compare it with a timed-out read, an out-of-scope plan and a writer that keeps omitting evidence.</p>
+          <div class="actions">
+            <a class="file-link" href="https://github.com/bmotevalli/ai-engineering-for-real-world/blob/main/contents/playgrounds/04-agentic-systems/small-system-in-python/lesson-07-small-system-in-python.ipynb">Open Lesson 7 notebook</a>
+            <a class="file-link secondary" href="https://github.com/bmotevalli/ai-engineering-for-real-world/tree/main/contents/playgrounds/04-agentic-systems/small-system-in-python">Get notebook and Python files</a>
+          </div>
+        </section>
+
+        <p id="lesson-7-exercises"><strong>Checkpoint.</strong> Why can the reviewer accept a partial report while the host withholds a change proposal? Which fields would the host recheck if approval arrives after the incident changes?</p>
+        <a href="#lesson-8">Next · Compare with LangGraph →</a>
       </article>
 
       <section class="card planned-lessons" aria-labelledby="roadmap-title">
         <h2 id="roadmap-title">Planned lessons</h2>
         <p>The <a href="../AI_Engineering_Course_Map_2026_07_29.html">course map</a> lists project directions for research teams, software delivery and meeting assistants.</p>
-        <ol start="7">
-        <li id="lesson-7">
-          <h3>Build a Small System in Python</h3>
-          <p>Integrate planning, evidence gathering, writing and verification with explicit host control.</p>
-        </li>
+        <ol start="8">
         <li id="lesson-8">
           <h3>Compare with LangGraph</h3>
           <p>Map the working Python system to graph orchestration and assess what the framework changes.</p>

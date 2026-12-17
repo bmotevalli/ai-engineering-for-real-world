@@ -238,12 +238,17 @@ Lesson 6 applies shared call and time limits at dispatch. It preserves partial
 evidence and records why an action succeeded, timed out, was denied or paused
 for approval. The offline notebook uses a simulated clock and scripted reads.
 
+Lesson 7 integrates the 502 investigation as a plain-Python workflow. The host
+validates the plan, gathers scoped observations, hands the snapshot to review,
+and verifies bounded revisions. Partial results keep their evidence and missing
+checks. A verified selector mismatch can produce an exact proposal for approval.
+
 ## Course progress
 
 - Current module: Module 04 — Agentic Systems (user requested the transition).
-- Current lesson: Lesson 6 — Reliability, Permissions and Observability. The lesson and notebook are available. Learner exercise completion is unconfirmed.
+- Current lesson: Lesson 7 — Build a Small System in Python. The lesson and notebook are available. Learner exercise completion is unconfirmed.
 - Previous module: Module 03 material covers Lessons 1–11; retain its first-principles implementation and LangGraph comparison as references. The transition does not assert every prior exercise was completed.
-- Next: After the Lesson 6 notebook and checkpoint, develop Lesson 7 — Build a Small System in Python.
+- Next: After the Lesson 7 notebook and checkpoint, develop Lesson 8 — Compare with LangGraph.
 
 Keep this section small and update it when a lesson is genuinely completed. It is a continuity marker, not a project-management system.
 
